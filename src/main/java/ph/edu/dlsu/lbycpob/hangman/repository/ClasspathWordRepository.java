@@ -18,3 +18,19 @@ public final class ClasspathWordRepository implements WordRepository {
 
     private final String resourceBasePath;
     private final Random random;
+
+    /**
+     * @param resourceBasePath classpath folder containing the bundled word
+     *                          list files, e.g. {@code "/game-assets/words"}
+     * @param random            source of randomness for picking a word
+     */
+    public ClasspathWordRepository(String resourceBasePath, Random random) {
+        Objects.requireNonNull(resourceBasePath, "resourceBasePath must not be null");
+        this.random = Objects.requireNonNull(random, "random must not be null");
+        if (resourceBasePath.isBlank()) {
+            throw new IllegalArgumentException("resourceBasePath must not be blank");
+        }
+        this.resourceBasePath = resourceBasePath.endsWith("/")
+                ? resourceBasePath.substring(0, resourceBasePath.length() - 1)
+                : resourceBasePath;
+    }
