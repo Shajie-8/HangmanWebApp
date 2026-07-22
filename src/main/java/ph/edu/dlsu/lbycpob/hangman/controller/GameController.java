@@ -119,5 +119,28 @@ public class GameController {
     public String guess(@RequestParam("letter") String letterInput,
                         HttpSession session) {
 
+        GameState state = (GameState) session.getAttribute(SESSION_KEY);
+        if (state == null || state.isGameOver()) {
+            return "redirect:/game/play";
+        }
+
+        // --- Input validation (replaces Hangman.readGuess validation) ---
+        String cleaned = letterInput.trim().toUpperCase();
+        if (cleaned.length() != 1
+                || cleaned.charAt(0) < 'A'
+                || cleaned.charAt(0) > 'Z') {
+            state.setMessage("Please enter a single letter from A to Z.");
+            session.setAttribute(SESSION_KEY, state);
+            return "redirect:/game/play";
+        }
+
+        char letter = cleaned.charAt(0);
+        if (state.getGuessedLetters().indexOf(letter) >= 0) {
+            state.setMessage("You already guessed \"" + letter
+                    + "\". Choose a different letter.");
+            session.setAttribute(SESSION_KEY, state);
+            return "redirect:/game/play";
+        }
+
 
 
