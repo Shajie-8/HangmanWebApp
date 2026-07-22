@@ -104,4 +104,20 @@ public class GameController {
         return "play";
     }
 
+    // ------------------------------------------------------------------ //
+    //  Process one letter guess                                             //
+    // ------------------------------------------------------------------ //
+
+    /**
+     * The heart of the web migration: everything that used to happen inside
+     * the {@code while(true)} loop of {@code Hangman.playOneGame()} now
+     * happens in this single POST handler, then the player is redirected
+     * back to the GET so the browser's history contains a safe, refreshable
+     * URL.
+     */
+    @PostMapping("/game/guess")
+    public String guess(@RequestParam("letter") String letterInput,
+                        HttpSession session) {
+
+
 
